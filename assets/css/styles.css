@@ -1,11 +1,12 @@
     :root {
-      --bg-cream: #F4E6C3;
-      --surface-sand: #E6CE9E;
-      --surface-card: #FAF2DF;
+      --bg-cream: #F3ECE7;
+      --surface-sand: #E3E0D3;
+      --surface-card: #FAF6F3;
       --accent-terracotta: #8C3B2B;
       --accent-terracotta-dark: #6B281B;
-      --accent-slate: #B37E38;
+      --accent-slate: #7D876E;
       --text-umber: #361F18;
-      --text-muted: #5C3D31;
-      --border-warm: #CFAF7E;
+      --text-muted: #5C473E;
+      --border-warm: #C4C0AE;
     }
+
