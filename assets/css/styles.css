@@ -1,12 +1,21 @@
     :root {
-      --bg-cream: #F3ECE7;
-      --surface-sand: #E3E0D3;
-      --surface-card: #FAF6F3;
+      --bg-cream: #DFD8C8;
+      --surface-sand: #ECD5CD;
+      --surface-card: #F8EFEA;
       --accent-terracotta: #8C3B2B;
-      --accent-terracotta-dark: #6B281B;
-      --accent-slate: #7D876E;
-      --text-umber: #361F18;
-      --text-muted: #5C473E;
-      --border-warm: #C4C0AE;
+      --accent-terracotta-dark: #682619;
+      --accent-slate: #768064;
+      --text-umber: #331D16;
+      --text-muted: #593E36;
+      --border-warm: #B8B29E;
     }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-umber);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+    }
+    h1, h2, h3, .serif { font-family: 'Lora', serif; color: var(--text-umber); }
+    .top-banner { background-color: #DFD8C8; border-bottom: 1px solid var(--border-warm); text-align: center; }
