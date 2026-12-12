@@ -1,464 +1,442 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aseel Refai | Instructional Designer & eLearning Portfolio</title>
-    <style>
-        :root { 
-            --primary: #c25e38; 
-            --primary-dark: #a04a29; 
-            --text: #1f2937; 
-            --text-muted: #4b5563; 
-            --bg: #fdfbf7; 
-            --card-bg: #ffffff; 
-            --border: #e5e7eb; 
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            color: var(--text); 
-            background: var(--bg); 
-            line-height: 1.6; 
-            padding-top: 5rem; 
-            padding-bottom: 2.5rem;
-        }
-        
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(253, 251, 247, 0.95);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border);
-            z-index: 1000;
-            padding: 1rem 2rem;
-        }
-        .nav-container {
-            max-width: 960px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .nav-logo {
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--primary);
-            text-decoration: none;
-        }
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-            list-style: none;
-        }
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.2s ease;
-        }
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        .nav-links a.nav-btn {
-            background: var(--primary);
-            color: white;
-            padding: 0.4rem 0.9rem;
-            border-radius: 6px;
-        }
-        .nav-links a.nav-btn:hover {
-            background: var(--primary-dark);
-            color: white;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aseel Refai | Instructional Design • Global Pedagogy • Visual Storytelling</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F2DC;
+      --surface-sand: #EADDC4;
+      --surface-card: #FDFBF3;
+      --accent-terracotta: #C47D3B;
+      --accent-terracotta-dark: #A66529;
+      --accent-slate: #8E9B9E;
+      --text-umber: #3A3028;
+      --text-muted: #66584C;
+      --border-warm: #D5C5A9;
+    }
 
-        .container { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
-        
-        header { 
-            background: var(--card-bg); 
-            padding: 3.5rem 2rem; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03); 
-            margin-bottom: 2.5rem; 
-            border: 1px solid var(--border); 
-            text-align: center; 
-        }
-        header h1 { font-size: 2.8rem; margin-bottom: 0.5rem; font-weight: 800; color: var(--text); }
-        header p.subtitle { font-size: 1.3rem; color: var(--primary); font-weight: 600; margin-bottom: 1.25rem; }
-        header p.bio { color: var(--text-muted); max-width: 680px; margin: 0 auto 2rem auto; font-size: 1.05rem; }
-        
-        .btn-group { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
-        .btn { 
-            display: inline-flex; 
-            align-items: center;
-            justify-content: center;
-            background: var(--primary); 
-            color: white; 
-            padding: 0.55rem 1.15rem; 
-            border-radius: 6px; 
-            text-decoration: none; 
-            font-weight: 500; 
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
-        .btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
-        .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
-        .btn-outline:hover { background: var(--primary); color: white; }
-        
-        section { scroll-margin-top: 6.5rem; margin-bottom: 3.5rem; }
-        section h2 { font-size: 1.6rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; color: var(--text); }
-        
-        .grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 3.5rem; }
-        
-        .card { 
-            background: var(--card-bg); 
-            border-radius: 12px; 
-            padding: 2rem; 
-            border: 1px solid var(--border); 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.01); 
-            transition: all 0.25s ease-in-out;
-        }
-        .card:hover {
-            box-shadow: 0 6px 14px rgba(0,0,0,0.04);
-            border-color: #d1d5db;
-        }
-        .card h3 { font-size: 1.35rem; margin-bottom: 0.75rem; color: var(--text); }
-        
-        /* About Me Styling */
-        .about-grid {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-        .about-img-wrap {
-            flex-shrink: 0;
-            text-align: center;
-        }
-        .about-img {
-            width: 165px;
-            height: 165px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--primary);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            display: block;
-            background-color: #f3f4f6;
-        }
-        .about-text p {
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
-        .about-text p:last-child {
-            margin-bottom: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .card-details {
-            margin: 1.25rem 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-        }
-        .card-details p { color: var(--text-muted); margin-bottom: 0; }
-        .card-details strong { color: var(--text); }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .tools-tag {
-            font-size: 0.85rem; 
-            color: var(--primary); 
-            margin-bottom: 1.25rem; 
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-        
-        /* Embed Styling */
-        .embed-wrapper {
-            margin-top: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        .embed-box {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .embed-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.65rem 1rem;
-            background: #f9fafb;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text);
-        }
-        .embed-header a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.82rem;
-        }
-        .embed-header a:hover {
-            text-decoration: underline;
-        }
-        .embed-frame {
-            width: 100%;
-            border: none;
-            display: block;
-            background: #ffffff;
-        }
-        
-        footer { 
-            text-align: center; 
-            color: var(--text-muted); 
-            font-size: 0.85rem; 
-            margin-top: 4rem; 
-            padding-top: 1.5rem; 
-            border-top: 1px solid var(--border); 
-        }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-umber);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+    }
 
-        @media (max-width: 720px) {
-            .nav-links { display: none; }
-            header h1 { font-size: 2.2rem; }
-            .about-grid {
-                flex-direction: column;
-                text-align: center;
-                gap: 1.25rem;
-            }
-            .about-img {
-                width: 135px;
-                height: 135px;
-            }
-        }
-    </style>
+    h1, h2, h3, .serif {
+      font-family: 'Lora', serif;
+      color: var(--text-umber);
+    }
+
+    /* Top Brand Banner */
+    .top-banner {
+      background-color: #EFEAE1;
+      border-bottom: 1px solid var(--border-warm);
+      text-align: center;
+    }
+
+    .top-banner img {
+      max-width: 1080px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: rgba(234, 221, 196, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: var(--text-umber);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-umber);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-terracotta);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 3.5rem 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background-color: var(--surface-sand);
+      border: 1px solid var(--border-warm);
+      color: var(--accent-terracotta-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      line-height: 1.22;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-terracotta);
+      color: #FFFDF8;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-sand);
+      color: var(--text-umber);
+      border: 1px solid var(--border-warm);
+    }
+
+    .btn-secondary:hover {
+      background-color: #DFCFAF;
+    }
+
+    .hero-art-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 12px 30px rgba(58, 48, 40, 0.08);
+      text-align: center;
+    }
+
+    .hero-art-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      background-color: var(--surface-sand);
+    }
+
+    .hero-art-caption {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      font-style: italic;
+    }
+
+    /* Value Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 0.5rem 0 4rem;
+    }
+
+    .pillar-box {
+      background-color: var(--surface-sand);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .pillar-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-terracotta-dark);
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin-bottom: 2.2rem;
+      border-bottom: 1px solid var(--border-warm);
+      padding-bottom: 0.9rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Case Study Cards */
+    .case-study {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 2.2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 24px rgba(58, 48, 40, 0.06);
+    }
+
+    .case-header-split {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.8rem;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .case-thumb {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      background-color: var(--surface-sand);
+    }
+
+    .case-dual-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .case-dual-photos img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+    }
+
+    .case-meta {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      color: var(--text-umber);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .tag-slate {
+      background-color: rgba(142, 155, 158, 0.18);
+      border-color: var(--accent-slate);
+    }
+
+    .case-study h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .case-block h4 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-terracotta-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .case-block ul {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .case-block li {
+      margin-bottom: 0.45rem;
+    }
+
+    .impact-strip {
+      background-color: var(--surface-sand);
+      border-radius: 10px;
+      padding: 1rem 1.4rem;
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-left: 4px solid var(--accent-terracotta);
+    }
+
+    .impact-item strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text-umber);
+    }
+
+    .impact-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Creative Studio Gallery */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 4rem;
+    }
+
+    .studio-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(58, 48, 40, 0.05);
+    }
+
+    .studio-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      background-color: var(--surface-sand);
+    }
+
+    .studio-card-body {
+      padding: 1.3rem;
+    }
+
+    .studio-card-body h4 {
+      font-family: 'Lora', serif;
+      font-size: 1.18rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .studio-card-body p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* About & Contact */
+    .about-box {
+      background-color: var(--surface-sand);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 4rem;
+      display: grid;
+      grid-template-columns: 0.65fr 1.35fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-box img {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 14px;
+      border: 3px solid var(--surface-card);
+      box-shadow: 0 8px 20px rgba(58, 48, 40, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 5%;
+      border-top: 1px solid var(--border-warm);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero, .case-header-split, .case-grid, .about-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="nav-logo">AR</a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="mailto:refai0511@gmail.com">Contact</a></li>
-                <li><a href="assets/Aseel_Refai_Instructional_Designer_Resume.pdf" class="nav-btn" target="_blank">Resume</a></li>
-            </ul>
-        </div>
-    </nav>
+  <!-- Custom Botanical Brand Header -->
+  <header class="top-banner">
+    <img src="assets/img/Aseel%20Refai.png" alt="Aseel Refai - Instructional Design, Global Pedagogy (US, Kuwait, Thailand), Visual Storytelling">
+  </header>
 
-    <div class="container">
-       <header>
-            <h1>Aseel Refai</h1>
-            <p class="subtitle">Instructional Designer & eLearning Developer</p>
-            <p class="bio">I design human-centric training solutions, interactive onboarding paths, and digital learning modules that transform complex business logic into engaging, intuitive employee training programs.</p>
-            <div class="btn-group">
-                <a href="assets/Aseel_Refai_Instructional_Designer_Resume.pdf" class="btn" target="_blank">Download Resume (PDF)</a>
-                <a href="mailto:refai0511@gmail.com" class="btn btn-outline">Email Me</a>
-            </div>
-
-            <!-- Core Competency Badges (Added cleanly below buttons) -->
-            <div class="competency-badges" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px;">
-                <span style="background: rgba(0, 102, 204, 0.08); color: #0066cc; font-size: 0.85rem; font-weight: 600; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(0, 102, 204, 0.2);">Articulate 360 (Storyline / Rise)</span>
-                <span style="background: rgba(0, 102, 204, 0.08); color: #0066cc; font-size: 0.85rem; font-weight: 600; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(0, 102, 204, 0.2);">Scenario-Based Learning</span>
-                <span style="background: rgba(0, 102, 204, 0.08); color: #0066cc; font-size: 0.85rem; font-weight: 600; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(0, 102, 204, 0.2);">Needs Analysis & Action Mapping</span>
-                <span style="background: rgba(0, 102, 204, 0.08); color: #0066cc; font-size: 0.85rem; font-weight: 600; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(0, 102, 204, 0.2);">Figma Prototyping & UI Design</span>
-                <span style="background: rgba(0, 102, 204, 0.08); color: #0066cc; font-size: 0.85rem; font-weight: 600; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(0, 102, 204, 0.2);">ADDIE / SAM / Backward Design</span>
-                <span style="background: rgba(0, 102, 204, 0.08); color: #0066cc; font-size: 0.85rem; font-weight: 600; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(0, 102, 204, 0.2);">LMS Architecture & Analytics</span>
-            </div>
-        </header>
-
-        <!-- About Me Section -->
-        <section id="about">
-            <h2>About Me</h2>
-            <div class="card">
-                <div class="about-grid">
-                    <div class="about-img-wrap">
-                        <img id="headshot-img" 
-                             src="assets/img/aseel-headshot.png" 
-                             alt="Aseel Refai" 
-                             class="about-img"
-                             onerror="this.onerror=null; this.src='assets/img/Aseel-Headshot.png';">
-                    </div>
-                    <div class="about-text">
-                        <p>I am an <strong>Instructional Designer and Learning Experience (LXD) Specialist</strong> with a Master’s in Emerging Learning Technologies. I specialize in transforming complex, text-heavy operating procedures into engaging, choice-driven simulations and structured onboarding tracks.</p>
-                        <p>My instructional approach pairs adult learning models (ADDIE, SAM, Action Mapping) with clean visual UI design to reduce cognitive load and accelerate employee ramp-up. Backed by extensive hands-on experience administering LMS workflows and user analytics for 500+ active organization members, I build learning experiences mapped directly to measurable business performance and compliance benchmarks.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects">
-            <h2>Featured Instructional Design Projects</h2>
-            <div class="grid">
-                
-                <!-- Case Study I -->
-                <div class="card">
-                    <h3>Case Study I: E-Commerce New Hire Onboarding Matrix</h3>
-                    
-                    <div class="card-details">
-                        <p><strong>The Challenge:</strong> High employee ramp-up times and early drop-off due to static, text-heavy training resources.</p>
-                        <p><strong>The Solution:</strong> Structured an interactive, visual learning track using a mapped progression flow to reduce cognitive load and boost milestone tracking.</p>
-                        <p><strong>Business Impact:</strong> Improved time-to-productivity ratios and increased self-guided learning completion rates.</p>
-                    </div>
-
-                    <p class="tools-tag">Tools & Frameworks: Figma, UI Prototyping, ADDIE, Action Mapping</p>
-                    
-                    <div class="btn-group" style="justify-content: flex-start; margin-bottom: 1.25rem;">
-                        <a href="case-studies/ecommerce-onboarding.html" class="btn" target="_blank">Read Case Study ↗</a>
-                        <a href="case-studies/onboarding-curriculum.html" class="btn btn-outline" target="_blank">Curriculum Document ↗</a>
-                    </div>
-
-                    <div class="embed-wrapper">
-                        <!-- 1. Embedded Figma Interactive Slides -->
-                        <div class="embed-box">
-                            <div class="embed-header">
-                                <span>🎨 Interactive Figma Module: UI Layouts</span>
-                                <a href="https://embed.figma.com/slides/aefxOtJqoXBAEsD6Lz5w3p/E-Commerce-New-Hire-Onboarding-Matrix-UI-Layouts?embed-host=share" target="_blank">Open Fullscreen ↗</a>
-                            </div>
-                            <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" 
-                                    width="100%" 
-                                    height="460" 
-                                    src="https://embed.figma.com/slides/aefxOtJqoXBAEsD6Lz5w3p/E-Commerce-New-Hire-Onboarding-Matrix-UI-Layouts?embed-host=share" 
-                                    allowfullscreen 
-                                    class="embed-frame">
-                            </iframe>
-                        </div>
-
-                        <!-- 2. Embedded Onboarding Curriculum Document -->
-                        <div class="embed-box">
-                            <div class="embed-header">
-                                <span>📄 Onboarding Curriculum Document</span>
-                                <a href="case-studies/onboarding-curriculum.html" target="_blank">Open Fullscreen ↗</a>
-                            </div>
-                            <iframe src="case-studies/onboarding-curriculum.html" class="embed-frame" height="460" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Case Study II -->
-                <div class="card">
-                    <h3>Case Study II: Customer Support & Compliance Training</h3>
-                    
-                    <div class="card-details">
-                        <p><strong>The Challenge:</strong> Staff errors and resolution delays during escalations of sensitive compliance issues.</p>
-                        <p><strong>The Solution:</strong> Engineered a scenario-driven module mapped directly to core risk guidelines, featuring mock support resolution paths.</p>
-                        <p><strong>Business Impact:</strong> Enhanced operational confidence and decreased regulatory assessment review times.</p>
-                    </div>
-
-                    <p class="tools-tag">Tools & Frameworks: Articulate Rise, Compliance Mapping, ADDIE</p>
-                    
-                    <div class="btn-group" style="justify-content: flex-start; margin-bottom: 1.25rem;">
-                        <a href="case-studies/customer-complaints.html" class="btn" target="_blank">Read Case Study ↗</a>
-                        <a href="rise-lesson/index.html" class="btn btn-outline" target="_blank">Launch Rise Module ↗</a>
-                        <a href="assets/data-compliance-doc.pdf" class="btn btn-outline" target="_blank">Data Compliance Doc (PDF) ↗</a>
-                    </div>
-
-                    <div class="embed-wrapper">
-                        <!-- 1. Embedded Interactive Articulate Rise Module -->
-                        <div class="embed-box">
-                            <div class="embed-header">
-                                <span>🖥️ Interactive Articulate Rise Module</span>
-                                <a href="rise-lesson/index.html" target="_blank">Full Screen ↗</a>
-                            </div>
-                            <iframe src="rise-lesson/index.html" class="embed-frame" height="520" loading="lazy" allowfullscreen></iframe>
-                        </div>
-
-                        <!-- 2. Embedded Data Compliance PDF -->
-                        <div class="embed-box">
-                            <div class="embed-header">
-                                <span>📄 Data Compliance Document (PDF)</span>
-                                <a href="assets/data-compliance-doc.pdf" target="_blank">Open / Download PDF ↗</a>
-                            </div>
-                            <iframe src="assets/data-compliance-doc.pdf#view=FitH" class="embed-frame" height="480" loading="lazy">
-                                <p>Your browser does not support embedded PDFs. <a href="assets/data-compliance-doc.pdf" target="_blank">Click here to view the PDF.</a></p>
-                            </iframe>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Case Study III -->
-                <div class="card">
-                    <h3>Case Study III: Leadership & Compliance eLearning Module</h3>
-                    
-                    <div class="card-details">
-                        <p><strong>The Challenge:</strong> Traditional, passive compliance courses resulting in low situational retention and lack of behavioral alignment.</p>
-                        <p><strong>The Solution:</strong> Produced an immersive branching-scenario curriculum that challenged leaders to navigate realistic administrative escalations with live feedback loops.</p>
-                        <p><strong>Business Impact:</strong> Shifted training from passive reading to active, measurable critical-thinking assessment paths.</p>
-                    </div>
-
-                    <p class="tools-tag">Tools & Frameworks: Articulate 360, Branching Scenarios, Action Mapping</p>
-                    
-                    <div class="btn-group" style="justify-content: flex-start; margin-bottom: 1.25rem;">
-                        <a href="case-studies/leadership-compliance.html" class="btn" target="_blank">Read Case Study ↗</a>
-                        <a href="compliance-lesson/content/index.html" class="btn btn-outline" target="_blank">Launch Scenario Module ↗</a>
-                        <a href="assets/action-map-v2.pdf" class="btn btn-outline" target="_blank">Action Map (PDF) ↗</a>
-                    </div>
-
-                    <div class="embed-wrapper">
-                        <!-- 1. Embedded Articulate Storyline Interactive Module -->
-                        <div class="embed-box">
-                            <div class="embed-header">
-                                <span>🖥️ Interactive Scenario eLearning Module</span>
-                                <a href="compliance-lesson/content/index.html" id="storyline-link" target="_blank">Full Screen ↗</a>
-                            </div>
-                            <!-- Embeds compliance-lesson/content/index.html with auto-check for compliance-lesson/index.html -->
-                            <iframe id="storyline-frame" src="compliance-lesson/content/index.html" class="embed-frame" height="560" loading="lazy" allowfullscreen></iframe>
-                        </div>
-
-                        <!-- 2. Embedded Case Study HTML -->
-                        <div class="embed-box">
-                            <div class="embed-header">
-                                <span>📄 Leadership & Compliance Case Study</span>
-                                <a href="case-studies/leadership-compliance.html" target="_blank">Open Fullscreen ↗</a>
-                            </div>
-                            <iframe src="case-studies/leadership-compliance.html" class="embed-frame" height="460" loading="lazy"></iframe>
-                        </div>
-
-                        <!-- 3. Embedded Action Map PDF -->
-                        <div class="embed-box">
-                            <div class="embed-header">
-                                <span>🗺️ Instructional Design Action Map (PDF)</span>
-                                <a href="assets/action-map-v2.pdf" target="_blank">Open / Download PDF ↗</a>
-                            </div>
-                            <iframe src="assets/action-map-v2.pdf#view=FitH" class="embed-frame" height="480" loading="lazy">
-                                <p>Your browser does not support embedded PDFs. <a href="assets/action-map-v2.pdf" target="_blank">Click here to view the Action Map.</a></p>
-                            </iframe>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <footer>
-            <p>&copy; 2026 Aseel Refai. Designed for Learning & Development Impact.</p>
-        </footer>
-    </div>
-
-    <!-- Script to verify Storyline path if content/ subfolder differs -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const storylineFrame = document.getElementById('storyline-frame');
-            const storylineLink = document.getElementById('storyline-link');
-            
-            fetch('compliance-lesson/content/index.html', { method: 'HEAD' })
-                .then(res => {
-                    if (!res.ok) {
-                        // If content/index.html is not found, fallback to root compliance-lesson/index.html
-                        storylineFrame.src = 'compliance-lesson/index.html';
-                        storylineLink.href = 'compliance-lesson/index.html';
-                    }
-                })
-                .catch(() => {});
-        });
-    </script>
-</body>
-</html>          
+  <nav>
+    <a href="#" class="nav-brand">Aseel Refai</a>
+    <div class="nav-links">
+      <a href="#case-studies">EdTech Case Studies</a>
